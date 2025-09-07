@@ -5,10 +5,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Heart } from 'lucide-react';
-import { authAPI, LoginData } from '../services/api';
+import { useAuth } from '../contexts/AuthContext';
 
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -30,21 +31,15 @@ const LoginPage: React.FC = () => {
     setError('');
 
     try {
-      const loginData: LoginData = {
-        email: formData.email,
-        password: formData.password
-      };
-
-      const response = await authAPI.login(loginData);
+      const success = await login(formData.email, formData.password);
       
-      if (response.success && response.token) {
-        localStorage.setItem('auth_token', response.token);
-        navigate('/dashboard'); // Redirect to dashboard after successful login
+      if (success) {
+        navigate('/'); // Redirect to homepage after successful login
       } else {
-        setError(response.message || 'Login failed');
+        setError('Invalid email or password');
       }
     } catch (err: any) {
-      setError(err.response?.data?.message || 'An error occurred during login');
+      setError('An error occurred during login');
     } finally {
       setLoading(false);
     }

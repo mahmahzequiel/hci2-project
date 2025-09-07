@@ -42,6 +42,7 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  profile_picture?: string;
   email_verified_at: string | null;
   created_at: string;
   updated_at: string;
@@ -113,6 +114,19 @@ export const authAPI = {
   // Reset password
   resetPassword: async (data: ResetPasswordData): Promise<AuthResponse> => {
     const response = await api.post('/reset-password', data);
+    return response.data;
+  },
+
+  // Upload profile picture
+  uploadProfilePicture: async (file: File): Promise<{ success: boolean; message: string; profile_picture_url: string; user: User }> => {
+    const formData = new FormData();
+    formData.append('profile_picture', file);
+    
+    const response = await api.post('/upload-profile-picture', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
     return response.data;
   },
 };

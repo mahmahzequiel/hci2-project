@@ -73,7 +73,7 @@ const SignupPage: React.FC = () => {
       
       if (response.success && response.token) {
         localStorage.setItem('auth_token', response.token);
-        navigate('/dashboard'); // Redirect to dashboard after successful registration
+        navigate('/login'); // Redirect to login page after successful registration
       } else {
         setError(response.message || 'Registration failed');
       }
